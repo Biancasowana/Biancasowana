@@ -282,6 +282,15 @@ A browser session will open for viewing the translation (via Google Translate's 
 
     $ trans -browser firefox :fr http://www.w3.org/
 
+### Language Details
+
+Use the `-list` (`-L`) option to view details of one or more languages:
+
+    $ trans -L fr
+    $ trans -L de+en
+
+Some basic information of the language will be displayed: its English name and endonym (language name in the language itself), language family, writing system, canonical Google Translate code and ISO 639-3 code.
+
 ### Interactive Translate Shell (REPL)
 
 Start an interactive shell using the `-shell` (or `-interactive`, `-I`) option:
@@ -294,9 +303,184 @@ You may specify the source language and the target language(s) before starting a
 
 You may also change these settings during an interactive session. See **[wiki: REPL](https://github.com/soimort/translate-shell/wiki/REPL)** for more advanced usage of the interactive Translate Shell.
 
-## Advanced Usage
+### Upgrading
+
+It is possible for the program to upgrade itself:
+
+    $ trans -U
+
+To enable this kind of upgrading, `curl` with OpenSSL must be installed on the system (since `gawk` does not come with SSL/TLS support).
+
+## Usage
+
+For more details on command-line options, see the man page **[trans(1)](http://www.soimort.org/translate-shell/trans.1.html)** or use `trans -M` in a terminal.
+
+```
+Usage:  trans [OPTIONS] [SOURCE]:[TARGETS] [TEXT]...
+
+Information options:
+    -V, -version
+        Print version and exit.
+    -H, -help
+        Print help message and exit.
+    -M, -man
+        Show man page and exit.
+    -T, -reference
+        Print reference table of languages and exit.
+    -R, -reference-english
+        Print reference table of languages (in English names) and exit.
+    -L CODES, -list CODES
+        Print details of languages and exit.
+    -U, -upgrade
+        Upgrade this program to latest version.
+
+Display options:
+    -verbose
+        Verbose mode. (default)
+    -b, -brief
+        Brief mode.
+    -d, -dictionary
+        Dictionary mode.
+    -show-original Y/n
+        Show original text or not.
+    -show-original-phonetics Y/n
+        Show phonetic notation of original text or not.
+    -show-translation Y/n
+        Show translation or not.
+    -show-translation-phonetics Y/n
+        Show phonetic notation of translation or not.
+    -show-prompt-message Y/n
+        Show prompt message or not.
+    -show-languages Y/n
+        Show source and target languages or not.
+    -show-original-dictionary y/N
+        Show dictionary entry of original text or not.
+    -show-dictionary Y/n
+        Show dictionary entry of translation or not.
+    -show-alternatives Y/n
+        Show alternative translations or not.
+    -w NUM, -width NUM
+        Specify the screen width for padding.
+    -indent NUM
+        Specify the size of indent (number of spaces).
+    -theme FILENAME
+        Specify the theme to use.
+    -no-theme
+        Do not use any other theme than default.
+    -no-ansi
+        Do not use ANSI escape codes.
+
+Audio options:
+    -p, -play
+        Listen to the translation.
+    -player PROGRAM
+        Specify the audio player to use, and listen to the translation.
+    -no-play
+        Do not listen to the translation.
+
+Terminal paging and browsing options:
+    -v, -view
+        View the translation in a terminal pager.
+    -pager PROGRAM
+        Specify the terminal pager to use, and view the translation.
+    -no-view
+        Do not view the translation in a terminal pager.
+    -browser PROGRAM
+        Specify the web browser to use.
+
+Networking options:
+    -x HOST:PORT, -proxy HOST:PORT
+        Use HTTP proxy on given port.
+    -u STRING, -user-agent STRING
+        Specify the User-Agent to identify as.
+
+Interactive shell options:
+    -I, -interactive, -shell
+        Start an interactive shell.
+    -E, -emacs
+        Start the GNU Emacs front-end for an interactive shell.
+    -no-rlwrap
+        Do not invoke rlwrap when starting an interactive shell.
+
+I/O options:
+    -i FILENAME, -input FILENAME
+        Specify the input file.
+    -o FILENAME, -output FILENAME
+        Specify the output file.
+
+Language preference options:
+    -l CODE, -lang CODE
+        Specify your home language.
+    -s CODE, -source CODE
+        Specify the source language.
+    -t CODES, -target CODES
+        Specify the target language(s), joined by '+'.
+
+Other options:
+    -no-init
+        Do not load any initialization script.
+
+See the man page trans(1) for more information.
+```
+
+## Code List
+
+Use `trans -R` or `trans -T` to view the reference table in a terminal.
+
+| Language | Code | Language | Code | Language | Code |
+| :------: | :--: | :------: | :--: | :------: | :--: |
+| **[Afrikaans](http://en.wikipedia.org/wiki/Afrikaans_language)** <br/> **Afrikaans** | **`af`** | **[Hausa](http://en.wikipedia.org/wiki/Hausa_language)** <br/> **Hausa** | **`ha`** | **[Persian](http://en.wikipedia.org/wiki/Persian_language)** <br/> **فارسی** | **`fa`** | 
+| **[Albanian](http://en.wikipedia.org/wiki/Albanian_language)** <br/> **Shqip** | **`sq`** | **[Hebrew](http://en.wikipedia.org/wiki/Hebrew_language)** <br/> **עִבְרִית** | **`he`** | **[Polish](http://en.wikipedia.org/wiki/Polish_language)** <br/> **Polski** | **`pl`** | 
+| **[Arabic](http://en.wikipedia.org/wiki/Arabic_language)** <br/> **العربية** | **`ar`** | **[Hindi](http://en.wikipedia.org/wiki/Hindi_language)** <br/> **हिन्दी** | **`hi`** | **[Portuguese](http://en.wikipedia.org/wiki/Portuguese_language)** <br/> **Português** | **`pt`** | 
+| **[Armenian](http://en.wikipedia.org/wiki/Armenian_language)** <br/> **Հայերեն** | **`hy`** | **[Hmong](http://en.wikipedia.org/wiki/Hmong_language)** <br/> **Hmoob** | **`hmn`** | **[Punjabi](http://en.wikipedia.org/wiki/Punjabi_language)** <br/> **ਪੰਜਾਬੀ** | **`pa`** | 
+| **[Azerbaijani](http://en.wikipedia.org/wiki/Azerbaijani_language)** <br/> **Azərbaycanca** | **`az`** | **[Hungarian](http://en.wikipedia.org/wiki/Hungarian_language)** <br/> **Magyar** | **`hu`** | **[Romanian](http://en.wikipedia.org/wiki/Romanian_language)** <br/> **Română** | **`ro`** | 
+| **[Basque](http://en.wikipedia.org/wiki/Basque_language)** <br/> **Euskara** | **`eu`** | **[Icelandic](http://en.wikipedia.org/wiki/Icelandic_language)** <br/> **Íslenska** | **`is`** | **[Russian](http://en.wikipedia.org/wiki/Russian_language)** <br/> **Русский** | **`ru`** | 
+| **[Belarusian](http://en.wikipedia.org/wiki/Belarusian_language)** <br/> **беларуская** | **`be`** | **[Igbo](http://en.wikipedia.org/wiki/Igbo_language)** <br/> **Igbo** | **`ig`** | **[Serbian](http://en.wikipedia.org/wiki/Serbian_language)** <br/> **српски** | **`sr`** | 
+| **[Bengali](http://en.wikipedia.org/wiki/Bengali_language)** <br/> **বাংলা** | **`bn`** | **[Indonesian](http://en.wikipedia.org/wiki/Indonesian_language)** <br/> **Bahasa Indonesia** | **`id`** | **[Sesotho](http://en.wikipedia.org/wiki/Sesotho_language)** <br/> **Sesotho** | **`st`** | 
+| **[Bosnian](http://en.wikipedia.org/wiki/Bosnian_language)** <br/> **Bosanski** | **`bs`** | **[Irish](http://en.wikipedia.org/wiki/Irish_language)** <br/> **Gaeilge** | **`ga`** | **[Sinhala](http://en.wikipedia.org/wiki/Sinhala_language)** <br/> **සිංහල** | **`si`** | 
+| **[Bulgarian](http://en.wikipedia.org/wiki/Bulgarian_language)** <br/> **български** | **`bg`** | **[Italian](http://en.wikipedia.org/wiki/Italian_language)** <br/> **Italiano** | **`it`** | **[Slovak](http://en.wikipedia.org/wiki/Slovak_language)** <br/> **Slovenčina** | **`sk`** | 
+| **[Catalan](http://en.wikipedia.org/wiki/Catalan_language)** <br/> **Català** | **`ca`** | **[Japanese](http://en.wikipedia.org/wiki/Japanese_language)** <br/> **日本語** | **`ja`** | **[Slovenian](http://en.wikipedia.org/wiki/Slovenian_language)** <br/> **Slovenščina** | **`sl`** | 
+| **[Cebuano](http://en.wikipedia.org/wiki/Cebuano_language)** <br/> **Cebuano** | **`ceb`** | **[Javanese](http://en.wikipedia.org/wiki/Javanese_language)** <br/> **Basa Jawa** | **`jv`** | **[Somali](http://en.wikipedia.org/wiki/Somali_language)** <br/> **Soomaali** | **`so`** | 
+| **[Chichewa](http://en.wikipedia.org/wiki/Chichewa_language)** <br/> **Nyanja** | **`ny`** | **[Kannada](http://en.wikipedia.org/wiki/Kannada_language)** <br/> **ಕನ್ನಡ** | **`kn`** | **[Spanish](http://en.wikipedia.org/wiki/Spanish_language)** <br/> **Español** | **`es`** | 
+| **[Chinese Simplified](http://en.wikipedia.org/wiki/Chinese_language)** <br/> **简体中文** | **`zh-CN`** | **[Kazakh](http://en.wikipedia.org/wiki/Kazakh_language)** <br/> **Қазақ тілі** | **`kk`** | **[Sundanese](http://en.wikipedia.org/wiki/Sundanese_language)** <br/> **Basa Sunda** | **`su`** | 
+| **[Chinese Traditional](http://en.wikipedia.org/wiki/Chinese_language)** <br/> **正體中文** | **`zh-TW`** | **[Khmer](http://en.wikipedia.org/wiki/Khmer_language)** <br/> **ភាសាខ្មែរ** | **`km`** | **[Swahili](http://en.wikipedia.org/wiki/Swahili_language)** <br/> **Kiswahili** | **`sw`** | 
+| **[Croatian](http://en.wikipedia.org/wiki/Croatian_language)** <br/> **Hrvatski** | **`hr`** | **[Korean](http://en.wikipedia.org/wiki/Korean_language)** <br/> **한국어** | **`ko`** | **[Swedish](http://en.wikipedia.org/wiki/Swedish_language)** <br/> **Svenska** | **`sv`** | 
+| **[Czech](http://en.wikipedia.org/wiki/Czech_language)** <br/> **Čeština** | **`cs`** | **[Lao](http://en.wikipedia.org/wiki/Lao_language)** <br/> **ລາວ** | **`lo`** | **[Tajik](http://en.wikipedia.org/wiki/Tajik_language)** <br/> **Тоҷикӣ** | **`tg`** | 
+| **[Danish](http://en.wikipedia.org/wiki/Danish_language)** <br/> **Dansk** | **`da`** | **[Latin](http://en.wikipedia.org/wiki/Latin_language)** <br/> **Latina** | **`la`** | **[Tamil](http://en.wikipedia.org/wiki/Tamil_language)** <br/> **தமிழ்** | **`ta`** | 
+| **[Dutch](http://en.wikipedia.org/wiki/Dutch_language)** <br/> **Nederlands** | **`nl`** | **[Latvian](http://en.wikipedia.org/wiki/Latvian_language)** <br/> **Latviešu** | **`lv`** | **[Telugu](http://en.wikipedia.org/wiki/Telugu_language)** <br/> **తెలుగు** | **`te`** | 
+| **[English](http://en.wikipedia.org/wiki/English_language)** <br/> **English** | **`en`** | **[Lithuanian](http://en.wikipedia.org/wiki/Lithuanian_language)** <br/> **Lietuvių** | **`lt`** | **[Thai](http://en.wikipedia.org/wiki/Thai_language)** <br/> **ไทย** | **`th`** | 
+| **[Esperanto](http://en.wikipedia.org/wiki/Esperanto_language)** <br/> **Esperanto** | **`eo`** | **[Macedonian](http://en.wikipedia.org/wiki/Macedonian_language)** <br/> **Македонски** | **`mk`** | **[Turkish](http://en.wikipedia.org/wiki/Turkish_language)** <br/> **Türkçe** | **`tr`** | 
+| **[Estonian](http://en.wikipedia.org/wiki/Estonian_language)** <br/> **Eesti** | **`et`** | **[Malagasy](http://en.wikipedia.org/wiki/Malagasy_language)** <br/> **Malagasy** | **`mg`** | **[Ukrainian](http://en.wikipedia.org/wiki/Ukrainian_language)** <br/> **Українська** | **`uk`** | 
+| **[Filipino](http://en.wikipedia.org/wiki/Filipino_language)** <br/> **Tagalog** | **`tl`** | **[Malay](http://en.wikipedia.org/wiki/Malay_language)** <br/> **Bahasa Melayu** | **`ms`** | **[Urdu](http://en.wikipedia.org/wiki/Urdu_language)** <br/> **اُردُو** | **`ur`** | 
+| **[Finnish](http://en.wikipedia.org/wiki/Finnish_language)** <br/> **Suomi** | **`fi`** | **[Malayalam](http://en.wikipedia.org/wiki/Malayalam_language)** <br/> **മലയാളം** | **`ml`** | **[Uzbek](http://en.wikipedia.org/wiki/Uzbek_language)** <br/> **Oʻzbek tili** | **`uz`** | 
+| **[French](http://en.wikipedia.org/wiki/French_language)** <br/> **Français** | **`fr`** | **[Maltese](http://en.wikipedia.org/wiki/Maltese_language)** <br/> **Malti** | **`mt`** | **[Vietnamese](http://en.wikipedia.org/wiki/Vietnamese_language)** <br/> **Tiếng Việt** | **`vi`** | 
+| **[Galician](http://en.wikipedia.org/wiki/Galician_language)** <br/> **Galego** | **`gl`** | **[Maori](http://en.wikipedia.org/wiki/Maori_language)** <br/> **Māori** | **`mi`** | **[Welsh](http://en.wikipedia.org/wiki/Welsh_language)** <br/> **Cymraeg** | **`cy`** | 
+| **[Georgian](http://en.wikipedia.org/wiki/Georgian_language)** <br/> **ქართული** | **`ka`** | **[Marathi](http://en.wikipedia.org/wiki/Marathi_language)** <br/> **मराठी** | **`mr`** | **[Yiddish](http://en.wikipedia.org/wiki/Yiddish_language)** <br/> **ייִדיש** | **`yi`** | 
+| **[German](http://en.wikipedia.org/wiki/German_language)** <br/> **Deutsch** | **`de`** | **[Mongolian](http://en.wikipedia.org/wiki/Mongolian_language)** <br/> **Монгол** | **`mn`** | **[Yoruba](http://en.wikipedia.org/wiki/Yoruba_language)** <br/> **Yorùbá** | **`yo`** | 
+| **[Greek](http://en.wikipedia.org/wiki/Greek_language)** <br/> **Ελληνικά** | **`el`** | **[Myanmar](http://en.wikipedia.org/wiki/Myanmar_language)** <br/> **မြန်မာစာ** | **`my`** | **[Zulu](http://en.wikipedia.org/wiki/Zulu_language)** <br/> **isiZulu** | **`zu`** | 
+| **[Gujarati](http://en.wikipedia.org/wiki/Gujarati_language)** <br/> **ગુજરાતી** | **`gu`** | **[Nepali](http://en.wikipedia.org/wiki/Nepali_language)** <br/> **नेपाली** | **`ne`** | 
+| **[Haitian Creole](http://en.wikipedia.org/wiki/Haitian_language)** <br/> **Kreyòl Ayisyen** | **`ht`** | **[Norwegian](http://en.wikipedia.org/wiki/Norwegian_language)** <br/> **Norsk** | **`no`** | 
+
+
+## Wiki
+
+Lists of all languages, writing systems and fonts for reference:
+
+* **[Languages](https://github.com/soimort/translate-shell/wiki/Languages)**
+* **[Writing Systems and Fonts](https://github.com/soimort/translate-shell/wiki/Writing-Systems-and-Fonts)**
+
+The following pages demonstrate the advanced usage of **Translate Shell**:
 
 * **[REPL](https://github.com/soimort/translate-shell/wiki/REPL)**
 * **[Text Editor Integration](https://github.com/soimort/translate-shell/wiki/Text-Editor-Integration)**
 * **[Configuration](https://github.com/soimort/translate-shell/wiki/Configuration)**
 * **[Themes](https://github.com/soimort/translate-shell/wiki/Themes)**
+
+Find out whether your Linux distribution has included **Translate Shell** in its official repository. If not, contribute one:
+
+* **[Distros](https://github.com/soimort/translate-shell/wiki/Distros)**
+
+Frequently Asked Questions, historical stuff, etc.:
+
+* **[FAQ](https://github.com/soimort/translate-shell/wiki/FAQ)**
+* **[History](https://github.com/soimort/translate-shell/wiki/History)**
